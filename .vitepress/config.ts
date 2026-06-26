@@ -54,6 +54,7 @@ export default defineConfig({
             text: "Deposit and Withdrawal Flows",
             link: "/protocol/flows",
           },
+          { text: "Contract Flow", link: "/protocol/contract-flow" },
         ],
       },
       {

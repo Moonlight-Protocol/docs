@@ -1,6 +1,6 @@
 # Deposit and Withdrawal Flows
 
-This page describes how funds move in and out of Privacy Channels.
+This page describes how funds move in and out of Privacy Channels from the user and provider perspective. For the contract-level walkthrough (the exact contract calls behind each flow), see [Contract Flow](./contract-flow.md).
 
 ## Deposits
 
@@ -14,7 +14,7 @@ The user has a funded Stellar account and deposits from their public balance.
 2. The wallet constructs a deposit bundle:
    - Splits the amount into UTXOs based on the chosen entropy level (e.g., MEDIUM = 5 UTXOs of random sizes).
    - Assigns each UTXO to one of the user's derived addresses in the channel.
-   - Signs each UTXO operation with the corresponding derived key (secp256r1).
+   - Authorizes the deposit from the user's Stellar account, signing over the bundle's conditions (which name the UTXOs to create and their amounts). Creating UTXOs needs no per-UTXO signature; the per-UTXO secp256r1 signature is required only when *spending* a UTXO (transfers and withdrawals).
 3. The wallet sends the signed bundle to the provider's API.
 4. The provider validates the bundle, adds it to the mempool, and batches it with other bundles.
 5. The provider submits the batch to the Stellar network from its OpEx account.
